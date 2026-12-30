@@ -53,9 +53,16 @@ def main():
     personas['size'] = np.bincount(best.labels_)
     train, test = train_test_split(data.index, test_size=.2, stratify=y, random_state=42)
     pipeline = joblib.load(args.model)
+    if list(pipeline.feature_names_in_) != list(x.columns):
+        parser.error('원본 CSV 열 이름과 5-1 모델 입력이 일치해야 합니다.')
     xt = x.loc[test]
+    names = tuple(pipeline[0].get_feature_names_out())
+    if names != tuple(f'num__{column}' for column in xt.columns):
+        parser.error('과제 원본의 수치형 변수만 지원합니다.')
     features = pipeline[0].transform(xt)
     values = shap.TreeExplainer(pipeline[-1])(features)[:, :, 1]
+    values.data = xt.to_numpy()
+    values.feature_names = list(xt.columns)
     shap.summary_plot(values.values, xt, show=False)
     plt.savefig(out/'summary.png', bbox_inches='tight')
     plt.close()
@@ -66,9 +73,9 @@ def main():
         plt.close()
     probability = pipeline.predict_proba(xt)[:, 1]
     representatives = {}
-    if probability.min() < .5:
+    if probability.min() < .35:
         representatives['approve'] = int(probability.argmin())
-    if probability.max() >= .5:
+    if probability.max() >= .65:
         representatives['reject'] = int(probability.argmax())
     for k in range(best.n_clusters):
         positions = np.flatnonzero(best.labels_[test] == k)
