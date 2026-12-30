@@ -1,0 +1,95 @@
+{
+  "k": 2,
+  "silhouette": [
+    0.1362759139431328,
+    0.12482688427017924,
+    0.12785977618226374,
+    0.13064531824732387,
+    0.13483085761171135,
+    0.1359961935592048,
+    0.13419701773556408
+  ],
+  "pca_variance": [
+    0.17474758128332862,
+    0.17132829253633702
+  ],
+  "model_f1": 0.6600985221674877,
+  "cluster_means": {
+    "0": {
+      "age": 44.80742813533452,
+      "annual_income": 5054.322818621216,
+      "spending_score": 50.49020605443907,
+      "debt_ratio": 0.5063825998473671,
+      "credit_card_count": 5.048333757313661,
+      "overdue_count_6m": 1.2872042737216993,
+      "size": 3931
+    },
+    "1": {
+      "age": 44.49925852694019,
+      "annual_income": 5020.146646894052,
+      "spending_score": 49.47520184544406,
+      "debt_ratio": 0.49802603394298894,
+      "credit_card_count": 4.998517053880375,
+      "overdue_count_6m": 0.0,
+      "size": 6069
+    }
+  },
+  "importance": {
+    "annual_income": 0.24542701403927172,
+    "overdue_count_6m": 0.15062295439639925,
+    "debt_ratio": 0.11998572645116645,
+    "spending_score": 0.01556442167494727,
+    "age": 0.01272597592883229,
+    "credit_card_count": 0.008438526394345107
+  },
+  "cases": {
+    "approve": {
+      "index": 8399,
+      "overdue_probability": 0.0,
+      "positive_class_contributions": {
+        "age": -0.008350545771122186,
+        "annual_income": -0.3849712403963493,
+        "spending_score": -0.001576998909054104,
+        "debt_ratio": -0.1190779098096928,
+        "credit_card_count": -0.0037188712807840005,
+        "overdue_count_6m": 0.019029494738429055
+      }
+    },
+    "reject": {
+      "index": 9205,
+      "overdue_probability": 0.9933209647495362,
+      "positive_class_contributions": {
+        "age": 0.006607329691609888,
+        "annual_income": 0.21955379609515244,
+        "spending_score": -0.015378117425184884,
+        "debt_ratio": 0.10126752173427102,
+        "credit_card_count": 0.006273153672583514,
+        "overdue_count_6m": 0.17633120955253123
+      }
+    },
+    "cluster_0": {
+      "index": 7769,
+      "overdue_probability": 0.45898314717863603,
+      "positive_class_contributions": {
+        "age": 0.0035852423263035512,
+        "annual_income": -0.1978103379875556,
+        "spending_score": -0.008157591056962763,
+        "debt_ratio": 0.07545908913180709,
+        "credit_card_count": 0.004232711321708915,
+        "overdue_count_6m": 0.08300796201476114
+      }
+    },
+    "cluster_1": {
+      "index": 9240,
+      "overdue_probability": 0.0,
+      "positive_class_contributions": {
+        "age": -0.01276775385157027,
+        "annual_income": -0.14912811651807723,
+        "spending_score": -0.01154665983464886,
+        "debt_ratio": -0.10660977172454697,
+        "credit_card_count": -0.008319889188691686,
+        "overdue_count_6m": -0.2102938803110383
+      }
+    }
+  }
+}
